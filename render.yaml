@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: steamdt-proxy-relay
+    env: python
+    buildCommand: pip install -r deploy/relay/requirements.txt
+    startCommand: uvicorn deploy.relay.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SMARTPROXY_USER
+        value: gi9rgtduwji1
+      - key: SMARTPROXY_PASS
+        value: eeQ469bWwqLhtPPz
